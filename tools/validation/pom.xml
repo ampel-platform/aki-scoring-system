@@ -4,21 +4,21 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>de.uni_leipzig.ampel</groupId>
-    <artifactId>aki-validation</artifactId>
-    <version>0.9.0-SNAPSHOT</version>
+    <groupId>eu.ampel_platform</groupId>
+    <artifactId>aki-scoring-system-validation</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
 
     <properties>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
     <repositories>
         <repository>
             <id>ampel</id>
-            <name>GitHub AMPEL-CDSS-ORG Apache Maven Packages</name>
-            <url>https://maven.pkg.github.com/AMPEL-CDSS-ORG/*</url>
+            <name>GitHub AMPEL Platform Apache Maven Packages</name>
+            <url>https://maven.pkg.github.com/ampel-platform/*</url>
             <releases>
                 <enabled>true</enabled>
             </releases>
@@ -30,9 +30,9 @@
 
     <dependencies>
         <dependency>
-            <groupId>de.uni_leipzig.ampel</groupId>
-            <artifactId>sdk</artifactId>
-            <version>0.9.1</version>
+            <groupId>eu.ampel_platform</groupId>
+            <artifactId>messaging-sdk</artifactId>
+            <version>2.0.0-SNAPSHOT</version>
         </dependency>
 
         <dependency>
