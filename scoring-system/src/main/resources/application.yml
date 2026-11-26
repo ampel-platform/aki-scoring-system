@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: "aki-scoring-system"
+
+  datasource:
+    url: "jdbc:postgresql://${DATABASE_HOST}:${DATABASE_PORT:5432}/${DATABASE_NAME}"
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  kafka:
+    admin:
+      auto-create: false
+    bootstrap-servers:
+      - ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    client-id: aki-scoring-system
+    consumer:
+      group-id: aki-scoring-system
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.ByteArrayDeserializer
+      auto-offset-reset: earliest
+      max-poll-records: 1000
+      properties:
+        allow.auto.create.topics: false
+    producer:
+      properties:
+        allow.auto.create.topics: false
+    listener:
+      concurrency: 1
+      type: batch
+    security:
+      protocol: "PLAINTEXT"
+
+application:
+  inbox:
+    cleanup:
+      cleanup-rate-ms: ${INBOX_CLEANUP_RATE_MS:60000}
+      cleanup-max-items: ${INBOX_CLEANUP_MAX_ITEMS:1000}
+      cleanup-item-age-threshold-ms: ${INBOX_CLEANUP_ITEM_AGE_THRESHOLD_MS:900000}
+    staleness-resolver:
+      staleness-resolver-rate-ms: ${INBOX_STALENESS_RESOLVER_RATE_MS:60000}
+      staleness-resolver-max-items: ${INBOX_STALENESS_RESOLVER_MAX_ITEMS:1000}
+      staleness-resolver-item-processing-age-threshold-ms: ${INBOX_STALENESS_RESOLVER_ITEM_PROCESSING_AGE_THRESHOLD:300000}
+    processing:
+      processing-rate-ms: ${INBOX_PROCESSING_RATE_MS:2000}
+      processing-max-items: ${INBOX_PROCESSING_MAX_ITEMS:50}
+      processing-retry-base-interval-ms: ${INBOX_PROCESSING_RETRY_BASE_INTERVAL_MS:1000}
+      processing-max-retries: ${INBOX_PROCESSING_MAX_RETRIES:5}
