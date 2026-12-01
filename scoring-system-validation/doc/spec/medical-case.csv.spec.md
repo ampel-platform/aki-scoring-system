@@ -15,7 +15,4 @@ The `medical case` testdata must be described in a file in CSV format conforming
 |------------------|-----------|--------------------------------------------------------------------------------------|
 | caseId           | String    | not empty (need a counterpart in [expected results](expected-results.csv.spec.md)) |
 | patientId        | String    | not empty                                                                            |
-| status           | Enum      | any of [`E`, `I`, `P`]                                                               |
 | creationDate     | Date      | Format `yyyy-MM-dd`                                                                  |
-| cancellationDate | Date      | Format `yyyy-MM-dd`                                                                  |
-| updateDate       | Date      | Format `yyyy-MM-dd`                                                                  |

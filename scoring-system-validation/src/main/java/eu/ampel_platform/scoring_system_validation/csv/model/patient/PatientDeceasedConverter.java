@@ -1,4 +1,4 @@
-package eu.ampel_platform.scoring_system_validation.csv.patient;
+package eu.ampel_platform.scoring_system_validation.csv.model.patient;
 
 import com.opencsv.bean.AbstractBeanField;
 import com.opencsv.exceptions.CsvConstraintViolationException;

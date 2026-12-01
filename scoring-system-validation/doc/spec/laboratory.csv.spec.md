@@ -13,10 +13,6 @@ The `laboratory` testdata must be described in a file in CSV format conforming t
 
 | Column                    | Data Type | Value Restrictions                                                                    |
 |---------------------------|-----------|---------------------------------------------------------------------------------------|
-| documentId                | String    | not empty                                                                             |
-| documentVersion           | String    | not empty                                                                             |
-| documentPart              | String    | not empty                                                                             |
-| sequenceId                | String    | not empty                                                                             |
 | caseId                    | String    | not empty (need a counterpart in [expected results](expected-results.csv.spec.md))  |
 | patientId                 | String    | not empty                                                                             |
 | orderId                   | String    | not empty (needs a counterpart in [expected results](expected-results.csv.spec.md)) |

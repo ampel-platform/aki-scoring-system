@@ -17,5 +17,3 @@ The `procedure` testdata must be described in a file in CSV format conforming to
 | caseId               | String    | not empty (need a counterpart in [expected results](expected-results.csv.spec.md)) |
 | procedureCode        | String    | not empty                                                                            |
 | performedOnTimestamp | DateTime  | Format `yyyy-MM-dd HH:mm:ss`                                                         |
-| cancellationDate     | Date      | Format `yyyy-MM-dd`                                                                  |
-| updateDate           | Date      | Format `yyyy-MM-dd`                                                                  |

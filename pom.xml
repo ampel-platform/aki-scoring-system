@@ -18,7 +18,7 @@
 
         <scoring.system.name>AKI</scoring.system.name>
         <scoring.system.version>${version}</scoring.system.version>
-        <ampel.platform.version>2.0.0-SNAPSHOT</ampel.platform.version>
+        <ampel.platform.version>2.0.0</ampel.platform.version>
     </properties>
 
     <modules>

@@ -1,4 +1,4 @@
-package eu.ampel_platform.scoring_system_validation.csv.lab;
+package eu.ampel_platform.scoring_system_validation.csv.model.lab;
 
 import com.opencsv.bean.AbstractBeanField;
 

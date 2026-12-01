@@ -1,28 +1,30 @@
 services:
   kafka:
-    image: apache/kafka:4.1.1@sha256:0bc1bb2478f45b6cea78864df86acdc11e8df2c5172477819a4d12942cbe5d40
-    hostname: kafka
-    container_name: kafka
+    image: 'apache/kafka:4.1.1'
+    restart: unless-stopped
     ports:
-      - "19092:9092"
-      - "19101:9101"
       - "29092:29092"
     environment:
       KAFKA_NODE_ID: 1
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT"
-      KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092"
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: 'CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT,PLAINTEXT_INTERCOM:PLAINTEXT'
+      KAFKA_ADVERTISED_LISTENERS: 'PLAINTEXT://localhost:29092,PLAINTEXT_HOST://localhost:9092,PLAINTEXT_INTERCOM://kafka:29030'
       KAFKA_JMX_PORT: 9101
       KAFKA_JMX_HOSTNAME: localhost
-      KAFKA_PROCESS_ROLES: "broker,controller"
+      KAFKA_PROCESS_ROLES: 'broker,controller'
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: false
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
-      KAFKA_CONTROLLER_QUORUM_VOTERS: "1@localhost:29093"
-      KAFKA_LISTENERS: "PLAINTEXT://kafka:29092,CONTROLLER://localhost:29093,PLAINTEXT_HOST://0.0.0.0:9092"
-      KAFKA_INTER_BROKER_LISTENER_NAME: "PLAINTEXT"
-      KAFKA_CONTROLLER_LISTENER_NAMES: "CONTROLLER"
-      CLUSTER_ID: "pW0o31_zTWqplLKY9UDTQg"
+      #      THE FOLLOWING 2 SETTINGS ARE IMPORTANT FOR A SINGLE NODE CLUSTER!!!
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_CONTROLLER_QUORUM_VOTERS: '1@kafka:29093'
+      KAFKA_LISTENERS: 'PLAINTEXT://0.0.0.0:29092,CONTROLLER://kafka:29093,PLAINTEXT_HOST://localhost:9092,PLAINTEXT_INTERCOM://kafka:29030'
+      KAFKA_INTER_BROKER_LISTENER_NAME: 'PLAINTEXT'
+      KAFKA_CONTROLLER_LISTENER_NAMES: 'CONTROLLER'
+      KAFKA_LOG_DIR: '/tmp/kafka/data'
+      CLUSTER_ID: ${AMPEL__KAFKA__CLUSTER_ID:-pW0o31_zTWqplLKY9UDTQg}
+      TZ: "Europe/Berlin" # using the TZ env var since this is an alpine based image.
     healthcheck:
-      test: nc -z kafka 29092 || exit -1
+      test: nc -z 127.0.0.1 29092 || exit -1
       start_period: 180s
       interval: 5s
       timeout: 10s
@@ -35,7 +37,7 @@ services:
       kafka:
         condition: service_healthy
     environment:
-      INIT_KAFKA_BOOTSTRAP_SERVER: "kafka:29092"
+      INIT_KAFKA_BOOTSTRAP_SERVER: "kafka:29030"
     command: [ '/opt/init.sh' ]
     volumes:
       - ./config/kafka_init/init.sh:/opt/init.sh:ro
@@ -49,20 +51,23 @@ services:
       - kafka
     environment:
       KAFKA_CLUSTERS_0_NAME: local
-      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29030
 
-  mongo:
-    image: mongo:8.0.11-noble@sha256:29f2124655aa6eab4e413cced7d1128d1b8da2022e3c92931281e95c792e3e4b
+  postgres:
+    image: 'postgres:17.6-alpine@sha256:3406990b6e4c7192317b6fdc5680498744f6142f01f0287f4ee0420d8c74063c'
+    restart: unless-stopped
     ports:
-      - "27017:27017"
+      - "5432:5432"
     environment:
-      MONGO_INITDB_DATABASE: "aki-test-db"
-      TZ: "Europe/Berlin"
+      POSTGRES_PASSWORD: dev
+      POSTGRES_USER: dev
+      POSTGRES_DB: aki-scoring-system-db
+      TZ: "Europe/Berlin" # using the TZ env var since this is an alpine based image.
     healthcheck:
-      test: mongosh --eval 'db.runCommand("ping").ok' --quiet
+      test: [ "CMD-SHELL", "sh -c 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}'" ]
+      start_period: 15s
       interval: 10s
-      start_period: 30s
-      timeout: 15s
-      retries: 3
+      timeout: 3s
+      retries: 5
 
 

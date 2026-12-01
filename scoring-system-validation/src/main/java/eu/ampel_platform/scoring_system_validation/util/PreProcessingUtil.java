@@ -1,7 +1,7 @@
 package eu.ampel_platform.scoring_system_validation.util;
 
-import eu.ampel_platform.scoring_system_validation.csv.lab.LaboratoryData;
-import eu.ampel_platform.scoring_system_validation.csv.output.OutputData;
+import eu.ampel_platform.scoring_system_validation.csv.model.lab.LaboratoryMeasurementData;
+import eu.ampel_platform.scoring_system_validation.csv.model.output.OutputData;
 
 import java.util.HashMap;
 import java.util.List;
@@ -13,16 +13,16 @@ public final class PreProcessingUtil {
     private PreProcessingUtil() {
     }
 
-    public static List<LaboratoryData> getLabEntriesWithNaNValues(List<LaboratoryData> labData) {
+    public static List<LaboratoryMeasurementData> getLabEntriesWithNaNValues(List<LaboratoryMeasurementData> labData) {
         return labData.stream()
                 .filter(ld -> ld.getAnalyteValue().isNaN())
                 .toList();
     }
 
     public static List<OutputData> filterResultsForOrdersOfExistingLabEntries(List<OutputData> results,
-                                                                              List<LaboratoryData> labData) {
+                                                                              List<LaboratoryMeasurementData> labData) {
         var orderIdsOfExistingLabEntries = labData.stream()
-                .map(LaboratoryData::getOrderId)
+                .map(LaboratoryMeasurementData::getOrderId)
                 .toList();
 
         var orderIdResultMapping = results.stream()

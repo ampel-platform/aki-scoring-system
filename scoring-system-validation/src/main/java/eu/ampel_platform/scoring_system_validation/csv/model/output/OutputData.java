@@ -1,10 +1,11 @@
-package eu.ampel_platform.scoring_system_validation.csv.output;
+package eu.ampel_platform.scoring_system_validation.csv.model.output;
 
 import com.opencsv.bean.CsvBindByName;
+import eu.ampel_platform.scoring_system_validation.csv.model.ValidationInputData;
 import lombok.Getter;
 
 @Getter
-public final class OutputData {
+public final class OutputData implements ValidationInputData {
 
     @CsvBindByName(column = "caseId")
     private String medicalCaseId;
