@@ -14,6 +14,11 @@ public final class ProcedureEventFilter {
     private static final List<String> PROCEDURE_CODES_DIALYSIS = List.of("8-853", "8-854", "8-855", "8-857", "8-85A");
 
     public boolean isUsableProcedure(AmpelProcedureCreatedEvent event) {
-        return PROCEDURE_CODES_DIALYSIS.contains(event.getProcedureCode());
+        for (String usableProcedureCode : PROCEDURE_CODES_DIALYSIS) {
+            if (event.getProcedureCode().toUpperCase().startsWith(usableProcedureCode)) {
+                return true;
+            }
+        }
+        return false;
     }
 }
