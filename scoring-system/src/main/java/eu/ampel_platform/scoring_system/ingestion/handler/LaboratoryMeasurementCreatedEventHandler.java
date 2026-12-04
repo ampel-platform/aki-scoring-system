@@ -3,6 +3,7 @@ package eu.ampel_platform.scoring_system.ingestion.handler;
 import eu.ampel_platform.messaging_sdk.AmpelEventHandler;
 import eu.ampel_platform.messaging_sdk.generated.events.influx.AmpelLabMeasurementCreatedEvent;
 import eu.ampel_platform.scoring_system.persistence.LaboratoryMeasurementPersistenceMapper;
+import eu.ampel_platform.scoring_system.persistence.PatientPersistenceMapper;
 import eu.ampel_platform.scoring_system.persistence.repository.LaboratoryMeasurementRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NotNull;
@@ -42,8 +43,12 @@ public final class LaboratoryMeasurementCreatedEventHandler implements AmpelEven
                     event.getLabMeasurementId());
             return;
         }
-
+        
         var laboratoryMeasurementDto = LaboratoryMeasurementPersistenceMapper.toLaboratoryMeasurementDto(event);
         laboratoryMeasurementRepository.save(laboratoryMeasurementDto);
+
+        if (laboratoryMeasurementEventFilter.containsWorkflowTriggeringLabCode(event)) {
+            log.info("triggering score calculation");
+        }
     }
 }

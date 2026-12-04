@@ -24,4 +24,8 @@ public final class LaboratoryMeasurementEventFilter {
         return LAB_CODES_CREATININE.contains(event.getLabMeasuringCode())
                 || LAB_CODES_VANCOMYCIN.contains(event.getLabMeasuringCode());
     }
+
+    public boolean containsWorkflowTriggeringLabCode(AmpelLabMeasurementCreatedEvent event) {
+        return LAB_CODES_CREATININE.contains(event.getLabMeasuringCode());
+    }
 }
