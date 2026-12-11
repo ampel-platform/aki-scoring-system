@@ -1,7 +1,11 @@
 package eu.ampel_platform.scoring_system.processing;
 
-import java.util.Map;
+import org.jetbrains.annotations.NotNull;
 
-// TODO: docs (marker interface as type alias)
-public interface ScoreCalculationExecutionStorage extends Map<String, Object> {
+public interface ScoreCalculationExecutionStorage<T extends Enum<?>> {
+    void write(@NotNull final T key, @NotNull Object value);
+
+    // TODO: maybe think about an optional here? Otherwise, throw an exception (runtime) indicating that a storage
+    //       entry is missing!
+    <O> O read(@NotNull final T key, @NotNull Class<O> typeHint);
 }

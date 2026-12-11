@@ -14,8 +14,6 @@ import static java.util.Objects.requireNonNull;
 
 @Slf4j
 public final class ScoreCalculationExecutionScheduler {
-    // TODO: implement next (keep an eye on serial execution when it comes to multiple executions within the scope of a single medical case!)
-
     private final Map<String, Queue<CountDownLatch>> partitionedScoreCalculationExecutionFences = new HashMap<>();
     private final ReentrantLock executionFencesLock = new ReentrantLock();
     private final ExecutorService executor;
@@ -32,10 +30,10 @@ public final class ScoreCalculationExecutionScheduler {
     }
 
     public CompletableFuture<CalculatedScore> scheduleExecution(
-            @NotNull ScoreCalculationExecution execution,
+//            @NotNull ScoreCalculationExecution execution,
             @NotNull ScoreCalculationExecutionStorage storage,
             @NotNull String partitionIdentifier) {
-        requireNonNull(execution, "score calculation execution must not be null");
+//        requireNonNull(execution, "score calculation execution must not be null");
         requireNonNull(storage, "score calculation storage must not be null");
         requireNonNull(partitionIdentifier, "partition identifier must not be null. If you do not need partitioning then pass an empty string");
 
@@ -56,26 +54,27 @@ public final class ScoreCalculationExecutionScheduler {
         signalNewExecutionInPartition(partitionIdentifier, executionFence);
 
         var ctx = new ScoreCalculationExecutionContext(UUID.randomUUID());
-        return CompletableFuture.runAsync(
-                        () -> {
-                            try {
-                                executionFence.await();
-                                log.trace("execution fence for score calculation execution '{}' reached",
-                                        ctx.getScoreCalculationExecutionIdentifier());
-                            } catch (InterruptedException e) {
-                                // TODO: handle this
-                            }
-                        }, executor)
-                .thenApply((_) -> {
-                    try {
-                        return execution.execute(ctx, storage);
-                    } catch (ScoreCalculationExecutionException e) {
-                        // TODO: add retry logic here somewhere - we can't re-schedule this from outside since it would
-                        //       be scheduled at the end of the queue...
-                        throw new RuntimeException("score calculation execution '%s' failed"
-                                .formatted(ctx.getScoreCalculationExecutionIdentifier()), e);
-                    }
-                });
+        return CompletableFuture.failedFuture(new IllegalArgumentException("not implemented"));
+//        return CompletableFuture.runAsync(
+//                        () -> {
+//                            try {
+//                                executionFence.await();
+//                                log.trace("execution fence for score calculation execution '{}' reached",
+//                                        ctx.getScoreCalculationExecutionIdentifier());
+//                            } catch (InterruptedException e) {
+//                                // TODO: handle this
+//                            }
+//                        }, executor)
+//                .thenApply((_) -> {
+//                    try {
+////                        return execution.execute(ctx, storage);
+//                    } catch (ScoreCalculationExecutionException e) {
+//                        // TODO: add retry logic here somewhere - we can't re-schedule this from outside since it would
+//                        //       be scheduled at the end of the queue...
+//                        throw new RuntimeException("score calculation execution '%s' failed"
+//                                .formatted(ctx.getScoreCalculationExecutionIdentifier()), e);
+//                    }
+//                });
     }
 
     private void signalNewExecutionInPartition(
